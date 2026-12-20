@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מדריך לימוד — פרויקט הגמ"ח</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --ink-soft:#4a4a4a; --ink-faint:#767676;
+    --bg:#faf9f7; --card:#ffffff; --line:#e4e1dc;
+    --accent:#1f5f8b; --accent-soft:#e8f0f6;
+    --good:#2d6a4f; --good-soft:#e6f2ec;
+    --warn:#9a3412; --warn-soft:#fdeee6;
+    --code-bg:#f4f2ef;
+    --max:62rem;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:5rem}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Hebrew",Arial,sans-serif;
+    font-size:17px; line-height:1.75;
+  }
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 1.5rem}
+
+  /* ---------- כותרת עליונה ---------- */
+  header.top{
+    background:linear-gradient(135deg,#1f5f8b 0%,#17455f 100%);
+    color:#fff; padding:3.5rem 0 3rem; margin-bottom:2.5rem;
+  }
+  header.top h1{margin:0 0 .6rem; font-size:2.3rem; line-height:1.25; font-weight:700}
+  header.top p{margin:0; opacity:.9; font-size:1.1rem}
+  .badge{
+    display:inline-block; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.3);
+    padding:.2rem .7rem; border-radius:999px; font-size:.82rem; margin-top:1.2rem;
+  }
+
+  /* ---------- ניווט ---------- */
+  nav.toc{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:1.4rem 1.6rem; margin-bottom:2.5rem;
+  }
+  nav.toc h2{margin:0 0 .9rem; font-size:1rem; color:var(--ink-faint); font-weight:600; letter-spacing:.02em}
+  nav.toc ol{margin:0; padding-inline-start:1.3rem; columns:2; column-gap:2.5rem}
+  nav.toc li{margin:.3rem 0; break-inside:avoid}
+  nav.toc a{color:var(--accent); text-decoration:none}
+  nav.toc a:hover{text-decoration:underline}
+  @media(max-width:640px){nav.toc ol{columns:1}}
+
+  /* ---------- מבנה ---------- */
+  section{margin-bottom:3.5rem}
+  h2.sec{
+    font-size:1.65rem; margin:0 0 .4rem; padding-bottom:.6rem;
+    border-bottom:3px solid var(--accent); display:inline-block;
+  }
+  .sec-sub{color:var(--ink-faint); margin:.2rem 0 1.8rem; font-size:1rem}
+  h3{font-size:1.2rem; margin:2rem 0 .7rem; color:var(--accent)}
+  h4{font-size:1.03rem; margin:1.4rem 0 .5rem}
+  p{margin:.8rem 0}
+
+  .card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:14px; padding:1.5rem 1.7rem; margin:1.2rem 0;
+  }
+
+  /* ---------- קופסאות צבע ---------- */
+  .note,.tip,.danger{
+    border-radius:12px; padding:1.1rem 1.3rem; margin:1.2rem 0;
+    border-inline-start:5px solid;
+  }
+  .note{background:var(--accent-soft); border-color:var(--accent)}
+  .tip{background:var(--good-soft); border-color:var(--good)}
+  .danger{background:var(--warn-soft); border-color:var(--warn)}
+  .note b,.tip b,.danger b{display:block; margin-bottom:.25rem}
+  .note b{color:var(--accent)} .tip b{color:var(--good)} .danger b{color:var(--warn)}
+  .note :last-child,.tip :last-child,.danger :last-child{margin-bottom:0}
+
+  /* ---------- קוד ---------- */
+  code{
+    background:var(--code-bg); padding:.12em .42em; border-radius:5px;
+    font-family:"Cascadia Mono",Consolas,"Courier New",monospace;
+    font-size:.88em; direction:ltr; display:inline-block;
+  }
+  pre{
+    background:#1e2430; color:#e6edf3; padding:1.1rem 1.3rem; border-radius:11px;
+    overflow-x:auto; direction:ltr; text-align:left; margin:1rem 0;
+    font-family:"Cascadia Mono",Consolas,"Courier New",monospace;
+    font-size:.86rem; line-height:1.65;
+  }
+  pre code{background:none; padding:0; color:inherit; font-size:1em; display:block}
+  pre .c{color:#8b98a5}     /* הערה */
+  pre .k{color:#ff9492}     /* מילת מפתח */
+  pre .s{color:#a5d6ff}     /* מחרוזת */
+  pre .t{color:#f0b72f}     /* טיפוס */
+  pre .hl{background:rgba(240,183,47,.16); display:block; margin:0 -1.3rem; padding:0 1.3rem}
+
+  /* ---------- טבלאות ---------- */
+  table{width:100%; border-collapse:collapse; margin:1.1rem 0; font-size:.95rem; background:var(--card)}
+  th,td{border:1px solid var(--line); padding:.65rem .85rem; text-align:right; vertical-align:top}
+  th{background:#f0eeea; font-weight:600}
+  td code{font-size:.85em}
+  tr:nth-child(even) td{background:#fcfbfa}
+
+  /* ---------- דיאגרמה ---------- */
+  .flow{
+    display:flex; align-items:stretch; gap:.5rem; flex-wrap:wrap;
+    margin:1.5rem 0; justify-content:center;
+  }
+  .flow .box{
+    flex:1 1 8rem; min-width:7.5rem; background:var(--card); border:2px solid var(--accent);
+    border-radius:11px; padding:.85rem .6rem; text-align:center;
+  }
+  .flow .box b{display:block; font-size:.97rem; color:var(--accent)}
+  .flow .box span{font-size:.79rem; color:var(--ink-faint); line-height:1.45; display:block; margin-top:.2rem}
+  .flow .arr{display:flex; align-items:center; color:var(--accent); font-size:1.5rem; font-weight:700}
+  @media(max-width:700px){.flow{flex-direction:column} .flow .arr{transform:rotate(90deg); justify-content:center}}
+
+  /* ---------- השוואה ---------- */
+  .vs{display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.2rem 0}
+  @media(max-width:700px){.vs{grid-template-columns:1fr}}
+  .vs > div{border-radius:12px; padding:1.1rem 1.3rem; border:1px solid var(--line)}
+  .vs .bad{background:var(--warn-soft); border-color:#e8c4b0}
+  .vs .ok{background:var(--good-soft); border-color:#b8d8c8}
+  .vs h4{margin-top:0}
+
+  /* ---------- שאלות ותשובות ---------- */
+  details{
+    background:var(--card); border:1px solid var(--line); border-radius:11px;
+    padding:.9rem 1.2rem; margin:.7rem 0;
+  }
+  details[open]{border-color:var(--accent)}
+  summary{cursor:pointer; font-weight:600; color:var(--accent); list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"◀ "; font-size:.75em; color:var(--ink-faint)}
+  details[open] summary::before{content:"▼ "}
+  details > :not(summary){margin-top:.8rem}
+
+  /* ---------- מילון ---------- */
+  dl.gloss{margin:0}
+  dl.gloss dt{font-weight:700; color:var(--accent); margin-top:1rem; direction:ltr; text-align:right}
+  dl.gloss dd{margin:.25rem 0 0; padding-inline-start:0}
+
+  ul,ol{padding-inline-start:1.4rem}
+  li{margin:.4rem 0}
+  .q{color:var(--ink-faint); font-size:.9rem}
+  hr{border:none; border-top:1px solid var(--line); margin:2.5rem 0}
+  footer{padding:2.5rem 0 4rem; color:var(--ink-faint); font-size:.9rem; text-align:center}
+
+  @media print{
+    body{background:#fff; font-size:12pt}
+    header.top{background:#1f5f8b !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    nav.toc{display:none}
+    details{page-break-inside:avoid} details[open] > :not(summary){display:block}
+    pre{white-space:pre-wrap}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>מדריך לימוד: מערכת הגמ"ח להשאלת ציוד</h1>
+    <p>כל מה שצריך להבין בפרויקט, מההתחלה, בלי להניח שום ידע מוקדם</p>
+    <div class="badge">להכנה לשיעור · כולל תרגול שיתוף מסך</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc">
+  <h2>מה יש במדריך</h2>
+  <ol>
+    <li><a href="#big">התמונה הגדולה</a></li>
+    <li><a href="#basics">מושגי יסוד</a></li>
+    <li><a href="#parta">חלק א: Database First</a></li>
+    <li><a href="#partb">חלק ב: שכבות ו-DI</a></li>
+    <li><a href="#partc">חלק ג: טרנזקציות</a></li>
+    <li><a href="#partd">חלק ד: Concurrency</a></li>
+    <li><a href="#map">מפת הקבצים</a></li>
+    <li><a href="#lines">הסבר שורה-שורה</a></li>
+    <li><a href="#qa">שאלות שעלולות לשאול</a></li>
+    <li><a href="#gloss">מילון מונחים</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<section id="big">
+  <h2 class="sec">1. התמונה הגדולה</h2>
+  <p class="sec-sub">מה בעצם בנינו כאן</p>
+
+  <p>
+    דמייני גמ"ח אמיתי שמשאיל כיסאות ושולחנות לאירועים. יש מוקד טלפוני, ובו יושבים
+    <b>כמה מתנדבים בו-זמנית</b>. כל אחד מהם פותח מסך, רואה את המלאי, ורושם השאלה.
+    הבעיה המרכזית בפרויקט הזה היא לא "איך שומרים נתונים" — זה החלק הקל. הבעיה היא
+    <b>מה קורה כששניים עושים את אותה פעולה באותו רגע</b>.
+  </p>
+
+  <p>
+    מה שבנינו נקרא <b>Web API</b>. זו תוכנה שרצה על שרת, לא מציגה שום מסך, ורק עונה
+    לבקשות שמגיעות אליה דרך האינטרנט. היא מקבלת בקשה ומחזירה נתונים בפורמט
+    <code>JSON</code>. מי שמציג מסכים יפים למתנדבים זו תוכנה אחרת לגמרי, שמדברת עם
+    ה-API שלנו.
+  </p>
+
+  <h3>הדרך שבקשה עוברת</h3>
+  <div class="flow">
+    <div class="box"><b>הלקוח</b><span>דפדפן או קובץ<br>GemachApi.http</span></div>
+    <div class="arr">←</div>
+    <div class="box"><b>Controller</b><span>מקבל HTTP<br>ומחזיר סטטוס</span></div>
+    <div class="arr">←</div>
+    <div class="box"><b>Service</b><span>כל הכללים<br>והלוגיקה</span></div>
+    <div class="arr">←</div>
+    <div class="box"><b>DbContext</b><span>EF Core<br>מתרגם ל-SQL</span></div>
+    <div class="arr">←</div>
+    <div class="box"><b>SQL Server</b><span>הטבלאות<br>עצמן</span></div>
+  </div>
+
+  <div class="note">
+    <b>הכלל שמסביר את כל מבנה הפרויקט</b>
+    כל שכבה מדברת רק עם השכבה שמתחתיה, אף פעם לא מדלגת.
+    ה-Controller <b>לא יודע בכלל שקיים מסד נתונים</b>. זו דרישה מפורשת בחלק ב של המטלה,
+    והיא הסיבה שיש בפרויקט תיקיית <code>Services</code> בכלל.
+  </div>
+
+  <h3>למה זה חשוב?</h3>
+  <p>
+    אם ה-Controller היה ניגש ישירות למסד, אז ביום שבו רוצים לשנות משהו בלוגיקה —
+    למשל להוסיף כלל שחבר לא יכול לשאול יותר מ-3 השאלות במקביל — היית צריכה לחפש את זה
+    בתוך קוד שמתעסק גם ב-HTTP וגם ב-SQL באותה נשימה. ההפרדה אומרת: <b>לכל קובץ יש עבודה אחת</b>.
+  </p>
+</section>
+
+<hr>
+
+<!-- ============================================================ -->
+<section id="basics">
+  <h2 class="sec">2. מושגי יסוד</h2>
+  <p class="sec-sub">המילים שחוזרות שוב ושוב בפרויקט</p>
+
+  <h3>Entity Framework Core (בקיצור EF)</h3>
+  <p>
+    EF הוא <b>מתרגם</b>. במקום שנכתוב SQL ביד, אנחנו כותבים קוד C# רגיל, ו-EF מתרגם
+    אותו ל-SQL ושולח למסד. למשל השורה הזו:
+  </p>
+<pre><code>_db.Items.Where(i =&gt; i.ItemId == 3).ToList();</code></pre>
+  <p>הופכת מאחורי הקלעים בדיוק ל:</p>
+<pre><code><span class="k">SELECT</span> * <span class="k">FROM</span> Items <span class="k">WHERE</span> ItemId = <span class="s">3</span></code></pre>
+
+  <h3>Entity (ישות)</h3>
+  <p>
+    מחלקת C# שמייצגת <b>טבלה אחת</b> במסד. לכל עמודה בטבלה יש מאפיין במחלקה.
+    הקבצים שלנו יושבים ב-<code>Entities/</code>: <code>Item.cs</code>, <code>Loan.cs</code>,
+    <code>Member.cs</code> וכן הלאה. שורה אחת בטבלה = אובייקט אחד מהמחלקה.
+  </p>
+
+  <h3>DbContext</h3>
+  <p>
+    האובייקט שמנהל את כל השיחה עם המסד. אצלנו הוא נקרא <code>GemachContext</code>.
+    הוא מחזיק <code>DbSet</code> לכל טבלה (<code>_db.Items</code>, <code>_db.Loans</code>…),
+    והוא גם <b>עוקב אחרי שינויים</b>: אם שינית מאפיין של אובייקט שהוא טען, הוא זוכר את זה,
+    וכשתקראי ל-<code>SaveChanges()</code> הוא ישלח <code>UPDATE</code> מתאים.
+  </p>
+  <div class="tip">
+    <b>הנקודה הכי חשובה להבנת חלק ג</b>
+    ה-Context <b>אוגר</b> שינויים בזיכרון ולא שולח אותם מיד. הוא שולח הכל יחד רק
+    כש-<code>SaveChanges()</code> נקרא. זה בדיוק מה שמאפשר לנו ליצור השאלה שלמה —
+    עם המלאי, השורות והיומן — בפעולה אחת שהיא או-הכל-או-כלום.
+  </div>
+
+  <h3>DTO</h3>
+  <p>
+    ראשי תיבות של <i>Data Transfer Object</i>. זו מחלקה שמייצגת בדיוק את מה שנכנס או יוצא
+    ב-JSON. למה לא פשוט להחזיר את ה-<code>Item</code> מהמסד? שלוש סיבות:
+  </p>
+  <ul>
+    <li>ה-Entity גורר איתו קשרים לטבלאות אחרות, ו-JSON עלול להיכנס ללולאה אינסופית.</li>
+    <li>לא כל עמודה במסד צריכה להיחשף החוצה.</li>
+    <li>אנחנו רוצים להוסיף שדות משלנו, כמו <code>IsOutOfStock</code>, שאין להם עמודה בכלל.</li>
+  </ul>
+  <p>ה-DTO הוא <b>החוזה עם מי שמשתמש ב-API</b>. ה-Entity הוא עניין פנימי שלנו.</p>
+
+  <h3>סינכרוני מול א-סינכרוני</h3>
+  <p>
+    המטלה דורשת מפורשות קוד <b>סינכרוני</b>: בלי <code>async</code>, בלי <code>await</code>,
+    ובלי מתודות שנגמרות ב-<code>Async</code>. המשמעות היא שכל שורה מחכה שהקודמת תסתיים.
+    בפרויקט אמיתי בעומס גבוה היו מעדיפים א-סינכרוני, כי אז השרת יכול לטפל בבקשות אחרות
+    בזמן שהוא ממתין למסד — אבל כאן המטרה היא ללמוד, וקוד סינכרוני קל בהרבה לקרוא ולנפות.
+  </p>
+</section>
+
+<hr>
+
+<!-- ============================================================ -->
+<section id="parta">
+  <h2 class="sec">3. חלק א: Database First ו-Scaffold</h2>
+  <p class="sec-sub">כשהמסד קיים ואסור לגעת בו</p>
+
+  <h3>שתי גישות הפוכות</h3>
+  <div class="vs">
+    <div class="ok">
+      <h4>Database First — מה שעשינו</h4>
+      <p>המסד קיים כבר. מריצים כלי שקורא את מבנה הטבלאות ו<b>מייצר את מחלקות ה-C# אוטומטית</b>.</p>
+      <p class="q">מתאים כשהמסד שייך למישהו אחר, או שמערכות נוספות כבר עובדות מולו.</p>
+    </div>
+    <div class="ok">
+      <h4>Code First — ההפך</h4>
+      <p>כותבים קודם את מחלקות ה-C#, ו-EF מייצר מהן את הטבלאות דרך "מיגרציות".</p>
+      <p class="q">מתאים לפרויקט חדש שאת שולטת בו לבד מההתחלה.</p>
+    </div>
+  </div>
+
+  <h3>מה זה Scaffold</h3>
+  <p>
+    זו הפקודה שעושה את הייצור האוטומטי. היא מתחברת למסד, קוראת את מבנה כל הטבלאות,
+    ויוצרת קבצים:
+  </p>
+<pre><code>dotnet ef dbcontext scaffold "Name=ConnectionStrings:Gemach" \
+  Microsoft.EntityFrameworkCore.SqlServer \
+  --context GemachContext --context-dir Data \
+  --output-dir Entities --no-onconfiguring</code></pre>
+
+  <div class="danger">
+    <b>כלל ברזל במטלה</b>
+    <b>אסור לערוך את הקבצים ש-Scaffold יצר</b> — כלומר <code>Data/GemachContext.cs</code>
+    וכל מה שב-<code>Entities/</code> (חוץ מתיקיית <code>Partials</code>).
+    הסיבה מעשית לגמרי: ברגע שמישהו יריץ את הפקודה שוב עם <code>--force</code>,
+    כל מה שכתבת שם <b>יימחק</b> בלי אזהרה.
+  </div>
+
+  <h3>אז איך כן מוסיפים משהו משלנו? מחלקה partial</h3>
+  <p>
+    המילה <code>partial</code> אומרת לקומפיילר: "המחלקה הזו כתובה בכמה קבצים, תאחד אותם".
+    הקומפיילר מחבר אותם לפי <b>שם מלא</b> — namespace + שם מחלקה — ולא אכפת לו בכלל
+    באיזו תיקייה כל קובץ יושב.
+  </p>
+  <p>ולכן הקובץ שלנו, שיושב ב-<code>Entities/Partials/Item.Partial.cs</code>, שורד את ה-<code>--force</code>:</p>
+<pre><code><span class="k">namespace</span> GemachApi.Entities;   <span class="c">// ← חייב להיות זהה לקובץ שנוצר</span>
+
+<span class="k">public partial class</span> <span class="t">Item</span>      <span class="c">// ← אותו שם, ושניהם partial</span>
+{
+    <span class="k">public bool</span> IsOutOfStock =&gt; AvailableQuantity == 0;
+}</code></pre>
+
+  <div class="note">
+    <b>שלושת התנאים — שאלה א3 במטלה</b>
+    (1) אותו <code>namespace</code> &nbsp;·&nbsp; (2) אותו שם מחלקה &nbsp;·&nbsp;
+    (3) שני הקבצים מסומנים <code>partial</code>. התיקייה לא רלוונטית.
+  </div>
+
+  <h3>למה EF לא מנסה לשמור את IsOutOfStock במסד?</h3>
+  <p>
+    כי יש לו רק <code>get</code>, בלי <code>set</code>. EF ממפה לעמודה רק מאפיין שהוא יכול
+    גם לקרוא וגם לכתוב — הוא חייב להיות מסוגל למלא אותו כשהוא טוען שורה. מאפיין מחושב
+    כזה הוא למעשה מתודה בתחפושת, ואין לו מה לקבל מהמסד.
+  </p>
+
+  <h3>הסוד של RowVersion — שאלה א1</h3>
+  <p>
+    במסד יש לעמודה <code>RowVersion</code> טיפוס מיוחד בשם <code>ROWVERSION</code>.
+    זה מספר שה-SQL Server <b>מחליף לבד, אוטומטית, בכל פעם שהשורה משתנה</b>.
+    כשה-Scaffold ראה את זה, הוא כתב ב-<code>OnModelCreating</code>:
+  </p>
+<pre><code>entity.Property(e =&gt; e.RowVersion)
+    .IsRowVersion()          <span class="c">// המסד מנהל את הערך, לא אנחנו</span>
+    .IsConcurrencyToken();   <span class="c">// צרף את העמודה ל-WHERE של כל UPDATE</span></code></pre>
+  <p>
+    ולכן <b>לא היה צריך להוסיף <code>[Timestamp]</code></b>: התכונה הזו עושה בדיוק את אותו
+    הדבר, רק בכתיב אחר. Scaffold תמיד מעדיף את ה-Fluent API כדי לא "ללכלך" את מחלקות הישויות.
+    העמודה הזו היא כל הבסיס של חלק ד, אז כדאי לזכור אותה.
+  </p>
+</section>
+
+<hr>
+
+<!-- ============================================================ -->
+<section id="partb">
+  <h2 class="sec">4. חלק ב: שכבות ו-Dependency Injection</h2>
+  <p class="sec-sub">מי יוצר את מי, ולכמה זמן</p>
+
+  <h3>מה זו הזרקת תלויות</h3>
+  <p>
+    שימי לב ש-<code>LoanService</code> אף פעם לא כותב <code>new GemachContext()</code>.
+    הוא פשוט <b>מבקש</b> את מה שהוא צריך ב-constructor:
+  </p>
+<pre><code><span class="k">public</span> <span class="t">LoanService</span>(<span class="t">GemachContext</span> db, <span class="t">IDepositCalculator</span> calculator)
+{
+    _db = db;
+    _calculator = calculator;
+}</code></pre>
+  <p>
+    מי מספק אותם? ASP.NET Core. יש לו "מיכל" שבו רשום מי יודע לייצר מה — וזה בדיוק
+    מה שקורה בכל שורות ה-<code>Add…</code> ב-<code>Program.cs</code>. כשמגיעה בקשה,
+    הוא מסתכל על ה-constructor, רואה מה חסר, מייצר ומכניס פנימה.
+  </p>
+  <div class="tip">
+    <b>למה זה טוב</b>
+    אפשר להחליף מימוש בלי לגעת בקוד שמשתמש בו. בבדיקות אפשר להכניס גרסה מזויפת.
+    וכל ההחלטות על "מי יוצר מה" יושבות <b>במקום אחד</b> — <code>Program.cs</code>.
+  </div>
+
+  <h3>שלושת מחזורי החיים</h3>
+  <table>
+    <tr><th>שם</th><th>כמה מופעים</th><th>משל מהגמ"ח</th></tr>
+    <tr>
+      <td><code>Transient</code></td>
+      <td>חדש בכל פעם שמבקשים, גם פעמיים באותה בקשה</td>
+      <td>דף טיוטה — לוקחים חדש, משתמשים, זורקים</td>
+    </tr>
+    <tr>
+      <td><code>Scoped</code></td>
+      <td>אחד לכל בקשת HTTP. כל מי שיבקש באותה בקשה יקבל את אותו מופע</td>
+      <td>תיק של לקוח אחד במוקד — כל מי שמטפל בו עובד על אותו תיק</td>
+    </tr>
+    <tr>
+      <td><code>Singleton</code></td>
+      <td>אחד לכל חיי האפליקציה, משותף לכל המשתמשים</td>
+      <td>השלט בכניסה לגמ"ח — אחד, וכולם רואים אותו</td>
+    </tr>
+  </table>
+
+  <h3>מה בחרנו ולמה</h3>
+<pre><code><span class="c">// Scoped — ברירת המחדל של AddDbContext</span>
+builder.Services.AddDbContext&lt;<span class="t">GemachContext</span>&gt;(...);
+
+<span class="c">// Scoped — כי הם מחזיקים את ה-Context</span>
+builder.Services.AddScoped&lt;<span class="t">IItemService</span>, <span class="t">ItemService</span>&gt;();
+builder.Services.AddScoped&lt;<span class="t">ILoanService</span>, <span class="t">LoanService</span>&gt;();
+
+<span class="c">// Transient — קטן, בלי מצב, לא נוגע במסד</span>
+builder.Services.AddTransient&lt;<span class="t">IDepositCalculator</span>, <span class="t">DepositCalculator</span>&gt;();</code></pre>
+  <p>
+    הבחירה ב-Scoped לשירותים היא <b>לא שרירותית</b>: בזכותה כל השירותים באותה בקשה חולקים
+    את אותו Context. זה מה שמאפשר לשמור את כל ההשאלה ב-<code>SaveChanges</code> אחד.
+  </p>
+
+  <h3>הניסוי: מה קורה אם רושמים Singleton</h3>
+  <p>החלפנו ל-<code>AddSingleton&lt;ILoanService, LoanService&gt;()</code> והאפליקציה <b>קרסה בעלייה</b>, עוד לפני בקשה ראשונה:</p>
+<pre><code><span class="c">Cannot consume scoped service 'GemachApi.Data.GemachContext'
+from singleton 'GemachApi.Services.ILoanService'.</span></code></pre>
+  <div class="danger">
+    <b>איך להסביר את זה במילים שלך</b>
+    ביקשתי שירות שחי <b>לנצח</b>, אבל הוא מקבל בתוכו שירות שאמור לחיות <b>בקשה אחת</b>.
+    אם זה היה עובר, ה-<code>LoanService</code> היה תופס את ה-Context של הבקשה הראשונה
+    ומחזיק בו לתמיד — אותו Context היה משרת את כל המשתמשים במקביל, עם כל הזיכרון הישן שלו,
+    והוא גם לא בנוי לעבודה מקבילה.
+    <br><br>
+    הכלל הכללי: <b>שירות אף פעם לא חי יותר זמן ממה שהוא תלוי בו.</b>
+  </div>
+</section>
+
+<hr>
+
+<!-- ============================================================ -->
+<section id="partc">
+  <h2 class="sec">5. חלק ג: טרנזקציות</h2>
+  <p class="sec-sub">או שהכל קורה, או ששום דבר לא קורה</p>
+
+  <h3>מה זו טרנזקציה</h3>
+  <p>
+    קבוצה של פעולות על המסד שמתנהגות כ<b>יחידה אחת בלתי-נפרדת</b>. או שכולן מצליחות
+    ונשמרות (<i>Commit</i>), או שאף אחת לא נשמרת ומצב המסד חוזר לאחור (<i>Rollback</i>).
+    המשל הקלאסי הוא העברה בנקאית: אסור בשום אופן שהכסף יֵרד מחשבון אחד ולא ייכנס לשני.
+  </p>
+
+  <h3>ההפתעה: ברוב המקרים לא צריך לכתוב טרנזקציה בכלל</h3>
+  <div class="note">
+    <b>כל קריאה ל-<code>SaveChanges()</code> כבר עטופה בטרנזקציה משלה.</b>
+    EF עושה את זה לבד. אם יצרת 50 שינויים ואז קראת <code>SaveChanges</code> פעם אחת —
+    או שכל ה-50 נשמרים, או שאף אחד לא.
+  </div>
+
+  <h4>ולכן ביצירת השאלה אין טרנזקציה מפורשת</h4>
+  <p>
+    ב-<code>LoanService.Create</code> יש <b><code>SaveChanges</code> אחד בלבד</b>, בסוף.
+    לפניו רק משנים דברים בזיכרון: מורידים מהמלאי, בונים את ה-<code>Loan</code>, מוסיפים
+    שורות ושורת יומן. אם כלל כלשהו נכשל באמצע — נזרקת חריגה, <code>SaveChanges</code>
+    בכלל לא נקרא, ושום דבר לא הגיע למסד.
+  </p>
+
+  <h4>הטריק עם ה-LoanId — שאלה ג1</h4>
+  <p>
+    צריך לרשום ב-<code>ActivityLog</code> את מספר ההשאלה. אבל המספר הזה נוצר על ידי המסד
+    (<code>IDENTITY</code>) רק ברגע ה-<code>INSERT</code> — אז איך רושמים אותו לפני שהוא קיים?
+  </p>
+<pre><code>_db.ActivityLogs.Add(<span class="k">new</span> <span class="t">ActivityLog</span>
+{
+<span class="hl">    Loan = loan,        <span class="c">// ← מצביעים על האובייקט, לא על המספר</span></span>
+    EventType = <span class="s">"LoanCreated"</span>,
+});</code></pre>
+  <p>
+    במקום למלא <code>LoanId</code>, מצביעים על אובייקט ה-<code>Loan</code> עצמו.
+    EF מזהה את הקשר, מסדר את פקודות ה-INSERT בסדר הנכון (קודם ההשאלה, אחר כך היומן),
+    לוקח את המספר שחזר מהמסד וממלא אותו ביומן לבד. <b>בלי SaveChanges נוסף.</b>
+  </p>
+
+  <h3>למה בהחזרה כן חייבים טרנזקציה — שאלה ג2</h3>
+  <p>כי בהחזרה יש פעולה שעוקפת לגמרי את <code>SaveChanges</code>:</p>
+<pre><code>_db.Items
+   .Where(i =&gt; i.ItemId == li.ItemId)
+   .ExecuteUpdate(s =&gt; s.SetProperty(
+       i =&gt; i.AvailableQuantity,
+       i =&gt; i.AvailableQuantity + qty));</code></pre>
+  <p>
+    <code>ExecuteUpdate</code> <b>נשלח למסד מיד</b>, ברגע שהשורה רצה. הוא לא מחכה
+    ל-<code>SaveChanges</code> ולא עובר דרכו. כלומר בהחזרה יש <b>שתי כתיבות נפרדות</b>:
+    החזרת המלאי, ואחריה שינוי הסטטוס. בלי טרנזקציה שעוטפת את שתיהן, אם השנייה נכשלת —
+    הראשונה כבר נשמרה ואין דרך לבטל אותה.
+  </p>
+
+  <h3>הניסוי — והתוצאות שקיבלנו בפועל</h3>
+  <p>
+    זרקנו חריגה בכוונה אחרי <code>ExecuteUpdate</code> ולפני <code>SaveChanges</code>,
+    והרצנו פעמיים. המצב ההתחלתי בשתי הפעמים זהה.
+  </p>
+  <div class="vs">
+    <div class="ok">
+      <h4>✓ עם טרנזקציה</h4>
+<pre><code>item4.avail = 4   <span class="c">// לא זז</span>
+item5.avail = 30  <span class="c">// לא זז</span>
+loan3.status = Active</code></pre>
+      <p>ה-<code>Commit</code> לא הגיע, וה-<code>using</code> עשה Rollback אוטומטי להכל.</p>
+    </div>
+    <div class="bad">
+      <h4>✗ בלי טרנזקציה</h4>
+<pre><code>item4.avail = 6   <span class="c">// עלה!</span>
+item5.avail = 50  <span class="c">// עלה!</span>
+loan3.status = Active</code></pre>
+      <p>המלאי חזר למחסן, אבל ההשאלה עדיין פתוחה. <b>מצב בלתי אפשרי.</b></p>
+    </div>
+  </div>
+  <div class="danger">
+    <b>למה זה כל כך חמור</b>
+    לפי טבלת <code>Items</code> הציוד במחסן, ולפי טבלת <code>Loans</code> הוא אצל החבר.
+    וגרוע מכך — אפשר לשלוח את אותה בקשה שוב ושוב, ובכל פעם המלאי יעלה עוד,
+    עד שיהיו במערכת 50 פלטות שלא קיימות במציאות.
+  </div>
+
+  <h3>למה לחשב בתוך המסד — שאלה ג4</h3>
+  <p>
+    <code>AvailableQuantity = AvailableQuantity + @qty</code> מתבצע בתוך המסד, על הערך
+    העדכני ביותר, והשורה נעולה באותו רגע.
+  </p>
+  <p>
+    לעומת זאת, אם היינו קוראים את הערך ל-C#, מוסיפים, ושומרים — היה נוצר חלון מסוכן.
+    נניח שהמלאי 4: שני מתנדבים קוראים 4, שניהם מחשבים 4+2=6, שניהם כותבים 6.
+    הוחזרו 4 יחידות, אבל המלאי עלה ב-2 בלבד. התופעה הזו נקראת <b>Lost Update</b>.
+  </p>
+</section>
+
+<hr>
+
+<!-- ============================================================ -->
+<section id="partd">
+  <h2 class="sec">6. חלק ד: Concurrency והמיחם האחרון</h2>
+  <p class="sec-sub">שני אנשים, פריט אחד, באותה שנייה</p>
+
+  <h3>הבעיה, בסיפור</h3>
+  <p>
+    נשאר <b>מיחם אחד</b> במלאי. שני מתנדבים, בשני טלפונים, לוחצים "השאל" באותו רגע לשני
+    חברים שונים. בלי הגנה, הנה מה שקורה:
+  </p>
+  <table>
+    <tr><th>זמן</th><th>מתנדב א</th><th>מתנדב ב</th><th>במסד</th></tr>
+    <tr><td>1</td><td>קורא: זמין = 1</td><td></td><td>1</td></tr>
+    <tr><td>2</td><td></td><td>קורא: זמין = 1</td><td>1</td></tr>
+    <tr><td>3</td><td>מחשב 1−1=0</td><td>מחשב 1−1=0</td><td>1</td></tr>
+    <tr><td>4</td><td>כותב 0 ✓</td><td></td><td>0</td></tr>
+    <tr><td>5</td><td></td><td>כותב 0 ✓</td><td><b>0</b></td></tr>
+  </table>
+  <p>
+    התוצאה: <b>שתי השאלות נשמרו, שני חברים מגיעים לקחת את אותו מיחם</b>, והמלאי מראה 0
+    כאילו הכל תקין.
+  </p>
+
+  <h3>למה ה-CHECK במסד לא מציל — שאלה ד2</h3>
+  <div class="danger">
+    <b>זו נקודה שקל מאוד לטעות בה</b>
+    במסד יש <code>CHECK (AvailableQuantity &gt;= 0)</code>. אבל שתי הבקשות כותבות
+    <b>0</b>, ו-0 הוא ערך חוקי לגמרי! ה-CHECK לא מתלונן אף פעם.
+    <br><br>
+    הוא היה עוזר רק אם החישוב היה נעשה בתוך המסד (<code>SET avail = avail - 1</code>),
+    כי אז השנייה הייתה מנסה לכתוב <code>0 - 1 = -1</code> ונופלת.
+    <br><br>
+    הלקח: <b>CHECK שומר על תקינות הערך, לא על נכונות התהליך.</b>
+  </div>
+
+  <h3>הפתרון: נעילה אופטימית עם RowVersion</h3>
+  <p>
+    "אופטימית" כי ההנחה היא ששני אנשים כמעט אף פעם לא ייגעו באותו פריט בו-זמנית, אז לא
+    נועלים כלום מראש — רק <b>מוודאים בזמן הכתיבה</b> שאף אחד לא הקדים אותנו.
+  </p>
+  <p>EF מצרף אוטומטית את החותמת לתנאי ה-UPDATE:</p>
+<pre><code><span class="k">UPDATE</span> Items <span class="k">SET</span> AvailableQuantity = <span class="s">0</span>
+<span class="k">WHERE</span> ItemId = <span class="s">3</span>
+<span class="hl">  <span class="k">AND</span> RowVersion = <span class="s">0x...7D3</span>   <span class="c">-- החותמת שקראנו</span></span></code></pre>
+  <p>
+    הראשון מצליח, ו-SQL Server <b>מחליף מיד את החותמת</b> לערך חדש.
+    השני שולח את אותו UPDATE עם החותמת הישנה, המסד לא מוצא שורה מתאימה, ומחזיר
+    "0 שורות עודכנו". EF מבין שמישהו הקדים ו<b>זורק <code>DbUpdateConcurrencyException</code></b>.
+  </p>
+
+  <h3>מה קרה אצלנו בפועל</h3>
+  <p>שלחנו שתי בקשות במקביל על המיחם האחרון. זו התוצאה האמיתית:</p>
+<pre><code>{"loanId":4,"message":"ההשאלה נוצרה בהצלחה"}                    [200]
+{"error":"הציוד נתפס בינתיים על ידי השאלה אחרת. נסו שוב."}      [409]</code></pre>
+  <p>ובדיקה במסד אחרי כן:</p>
+<pre><code>השאלות שכוללות את המיחם:  LoanId=2, LoanId=4
+מלאי המיחם: total=2  available=0</code></pre>
+  <div class="tip">
+    <b>בדיוק 2 מיחמים, בדיוק 2 מושאלים, 0 זמינים.</b>
+    אין מיחם רפאים. וכיוון שה-<code>SaveChanges</code> כולו נכשל, גם ה-<code>Loan</code>
+    וגם ה-<code>LoanItems</code> של הבקשה השנייה לא נשמרו.
+  </div>
+
+  <h3>למה בעריכת פריט הלקוח חייב לשלוח rowVersion, ובהשאלה לא — שאלה ד1</h3>
+  <p>ההבדל הוא <b>"זמן החשיבה" של בן אדם</b>:</p>
+  <div class="vs">
+    <div class="bad">
+      <h4>עריכת פריט — שתי בקשות</h4>
+      <p>המנהל עושה GET, רואה טופס, הולך לשתות קפה, חוזר אחרי 10 דקות ולוחץ שמירה.</p>
+      <p>בין השתיים ה-Context של הראשונה <b>כבר מת</b>. לשרת אין זיכרון של מה המנהל ראה,
+      אז הגרסה חייבת לעבור דרך הלקוח.</p>
+    </div>
+    <div class="ok">
+      <h4>השאלה — בקשה אחת</h4>
+      <p>הקריאה והשמירה קורות באותו <code>LoanService</code>, באותו Context, במרחק מילישניות.</p>
+      <p>ה-Context <b>זוכר לבד</b> את החותמת שקרא ומצרף אותה ל-UPDATE. הלקוח בכלל
+      לא צריך לדעת שהמנגנון קיים.</p>
+    </div>
+  </div>
+
+  <h3>שתי ההגנות עובדות יחד — שאלה ד4</h3>
+  <p>
+    שני מתנדבים לוחצים "החזרה" על אותה השאלה. שניהם קוראים אותה, שניהם רואים
+    <code>Active</code>, ושניהם מריצים <code>ExecuteUpdate</code> שמוסיף למלאי.
+  </p>
+  <ul>
+    <li><b>בלי RowVersion:</b> שניהם מצליחים, והמלאי עולה <b>פעמיים</b>. ציוד נולד יש מאין.</li>
+    <li><b>עם RowVersion בלבד:</b> ה-<code>SaveChanges</code> של השני נכשל — אבל
+    ה-<code>ExecuteUpdate</code> שלו <b>כבר רץ</b> והמלאי כבר עלה. קיבלנו שגיאה <i>וגם</i> מלאי שבור.</li>
+    <li><b>עם שניהם:</b> ה-<code>Commit</code> לא מגיע, והכל מתגלגל אחורה כולל ה-<code>ExecuteUpdate</code>. ✓</li>
+  </ul>
+  <div class="note">
+    <b>המשפט שכדאי לזכור</b>
+    <code>RowVersion</code> <b>מזהה</b> את ההתנגשות. הטרנזקציה <b>מנקה</b> אחריה.
+    אחד בלי השני לא מספיק.
+  </div>
+</section>
+
+<hr>
+
+<!-- ============================================================ -->
+<section id="map">
+  <h2 class="sec">7. מפת הקבצים</h2>
+  <p class="sec-sub">איפה כל דבר יושב</p>
+
+  <table>
+    <tr><th>קובץ</th><th>מה יש בו</th><th>חלק</th></tr>
+    <tr><td><code>Program.cs</code></td><td>רישום כל השירותים ב-DI</td><td>ב</td></tr>
+    <tr><td><code>Data/GemachContext.cs</code></td><td>נוצר ע"י Scaffold. <b>לא נוגעים!</b></td><td>א</td></tr>
+    <tr><td><code>Entities/*.cs</code></td><td>נוצרו ע"י Scaffold. <b>לא נוגעים!</b></td><td>א</td></tr>
+    <tr><td><code>Entities/Partials/Item.Partial.cs</code></td><td><code>IsOutOfStock</code> — הקוד שלנו</td><td>א</td></tr>
+    <tr><td><code>Entities/Partials/Loan.Partial.cs</code></td><td><code>IsLate</code> — הקוד שלנו</td><td>א</td></tr>
+    <tr><td><code>Controllers/ItemsController.cs</code></td><td>3 נתיבים של פריטים, תרגום חריגות לסטטוס</td><td>א, ד</td></tr>
+    <tr><td><code>Controllers/LoansController.cs</code></td><td>3 נתיבים של השאלות</td><td>א, ג, ד</td></tr>
+    <tr><td><code>Services/ItemService.cs</code></td><td>לוגיקת פריטים + הנעילה האופטימית</td><td>ד</td></tr>
+    <tr><td><code>Services/LoanService.cs</code></td><td><b>הלב.</b> יצירה והחזרה של השאלות</td><td>ג, ד</td></tr>
+    <tr><td><code>Services/DepositCalculator.cs</code></td><td>חישוב פיקדון, בלי מסד</td><td>ב</td></tr>
+    <tr><td><code>Dtos/*.cs</code></td><td>מה שנכנס ויוצא ב-JSON</td><td>—</td></tr>
+    <tr><td><code>GemachApi.Tests/</code></td><td>3 בדיקות יחידה למחשבון</td><td>בונוס</td></tr>
+  </table>
+</section>
+
+<hr>
+
+<!-- ============================================================ -->
+<section id="lines">
+  <h2 class="sec">8. הסבר שורה-שורה</h2>
+  <p class="sec-sub">הקטעים שהכי סביר שיבקשו ממך להסביר בשיתוף מסך</p>
+
+  <h3>א. הורדת המלאי ב-Create</h3>
+<pre><code><span class="k">var</span> items = _db.Items.Where(i =&gt; ids.Contains(i.ItemId)).ToList();
+
+<span class="k">foreach</span> (<span class="k">var</span> line <span class="k">in</span> dto.Items)
+{
+    <span class="k">var</span> item = items.FirstOrDefault(i =&gt; i.ItemId == line.ItemId)
+        ?? <span class="k">throw new</span> <span class="t">BusinessRuleException</span>($<span class="s">"פריט {line.ItemId} לא קיים"</span>);
+
+    <span class="k">if</span> (item.AvailableQuantity &lt; line.Quantity)
+        <span class="k">throw new</span> <span class="t">BusinessRuleException</span>(...);
+
+    item.AvailableQuantity -= line.Quantity;
+}</code></pre>
+  <p><b>מה להגיד:</b></p>
+  <ul>
+    <li><b>בלי <code>AsNoTracking</code></b> — בכוונה. אנחנו עומדים לשנות את הפריטים האלה, אז אנחנו רוצים ש-EF יעקוב אחריהם.</li>
+    <li><code>ids.Contains(...)</code> מתורגם ל-<code>WHERE ItemId IN (...)</code> — שאילתה אחת לכל הפריטים, לא אחת לכל פריט.</li>
+    <li>השורה <code>item.AvailableQuantity -= line.Quantity</code> <b>משנה רק בזיכרון</b>. כלום עוד לא הגיע למסד.</li>
+    <li>ולכן אם הפריט הבא בלולאה נכשל — נזרקת חריגה, <code>SaveChanges</code> לא נקרא, והכל נעלם.</li>
+  </ul>
+
+  <h3>ב. הנעילה האופטימית ב-Update</h3>
+<pre><code><span class="k">var</span> item = _db.Items.Find(id) ?? <span class="k">throw new</span> <span class="t">KeyNotFoundException</span>(...);
+
+<span class="hl">_db.Entry(item).Property(i =&gt; i.RowVersion).OriginalValue = dto.RowVersion;</span></code></pre>
+  <p><b>מה להגיד:</b> זו השורה הכי חכמה בפרויקט, ושווה להבין אותה היטב.</p>
+  <ul>
+    <li><code>Find</code> טען מהמסד את הפריט, כולל ה-<code>RowVersion</code> <b>העדכני</b>.</li>
+    <li>אבל אנחנו לא רוצים את העדכני! אנחנו רוצים לבדוק מול מה <b>שהמנהל ראה</b> כשהוא פתח את הטופס.</li>
+    <li>אז אנחנו דורסים את ה"ערך המקורי" שבזיכרון בחותמת שהגיעה מהלקוח.</li>
+    <li>EF בונה את ה-<code>WHERE</code> מהערכים המקוריים, ולכן ישלח
+        <code>WHERE ItemId=@id AND RowVersion=@של_המנהל</code>.</li>
+    <li>אם מישהו שינה בינתיים — 0 שורות, חריגה, ו-409.</li>
+  </ul>
+
+  <h3>ג. הטרנזקציה ב-Return</h3>
+<pre><code><span class="hl"><span class="k">using var</span> tx = _db.Database.BeginTransaction();</span>
+
+<span class="c">// ... בדיקות, ExecuteUpdate, שינוי סטטוס, שורת יומן ...</span>
+
+_db.SaveChanges();
+<span class="hl">tx.Commit();</span></code></pre>
+  <p><b>מה להגיד:</b></p>
+  <ul>
+    <li>המילה <code>using</code> כאן קריטית: בסוף המתודה הטרנזקציה משוחררת אוטומטית.</li>
+    <li>אם לא הגענו ל-<code>Commit</code> — למשל כי נזרקה חריגה — השחרור הזה עושה <b>Rollback</b>.</li>
+    <li>כלומר ברירת המחדל היא "לבטל", וצריך לבקש במפורש לשמור. זה בדיוק הסדר הנכון מבחינת בטיחות.</li>
+  </ul>
+
+  <h3>ד. למה המחשבון לא מקבל את ה-Member</h3>
+<pre><code><span class="k">public decimal</span> Calculate(<span class="t">DateOnly</span> joinedAt, <span class="t">IEnumerable</span>&lt;<span class="t">DepositLine</span>&gt; lines)</code></pre>
+  <p><b>מה להגיד:</b> הוא מקבל <code>DateOnly</code> ורשימת שורות פשוטות — לא ישות מהמסד
+  ולא <code>DbContext</code>. בזכות זה אפשר לבדוק אותו בלי מסד ובלי Mock בכלל,
+  והבדיקות רצות במילישניות. בנוסף, <code>LoanService</code> כבר טען את החבר כדי לבדוק
+  אם הוא חסום — אין סיבה לשלוף אותו פעמיים.</p>
+</section>
+
+<hr>
+
+<!-- ============================================================ -->
+<section id="qa">
+  <h2 class="sec">9. שאלות שעלולות לשאול</h2>
+  <p class="sec-sub">נסי לענות בקול לפני שאת פותחת את התשובה</p>
+
+  <details>
+    <summary>למה ב-<code>GetAll</code> יש <code>ToList()</code> לפני ה-<code>Select</code>?</summary>
+    <p>כי <code>IsOutOfStock</code> הוא מאפיין מה-partial ו<b>לא קיים כעמודה במסד</b>.
+    אם היינו משאירים את ה-<code>Select</code> בתוך השאילתה, EF היה מנסה לתרגם אותו ל-SQL ונכשל.
+    ה-<code>ToList()</code> אומר "תביא את השורות לזיכרון", ורק אחר כך אנחנו עובדים ב-C# רגיל.</p>
+  </details>
+
+  <details>
+    <summary>מה ההבדל בין <code>Find</code> ל-<code>FirstOrDefault</code>?</summary>
+    <p><code>Find</code> מחפש לפי מפתח ראשי, ו<b>קודם כל בודק בזיכרון של ה-Context</b> —
+    אם הישות כבר נטענה בבקשה הזו, הוא לא ניגש למסד בכלל.
+    <code>FirstOrDefault</code> תמיד שולח שאילתה.</p>
+  </details>
+
+  <details>
+    <summary>למה <code>AsNoTracking</code> בקריאות, ולמה <b>לא</b> בעדכונים?</summary>
+    <p>מעקב עולה זיכרון וזמן. כשרק קוראים ומחזירים JSON — אין בו צורך.
+    אבל כשמתכוונים לשנות ולשמור, המעקב הוא בדיוק מה שמאפשר ל-EF לדעת מה השתנה
+    ולבנות את ה-<code>UPDATE</code>. עם <code>AsNoTracking</code> השינוי פשוט לא היה נשמר.</p>
+  </details>
+
+  <details>
+    <summary>למה <code>Loan = loan</code> ולא <code>LoanId = loan.LoanId</code>?</summary>
+    <p>כי בשלב הזה <code>loan.LoanId</code> עדיין <b>0</b> — המסד מייצר את המספר רק ב-INSERT.
+    ההצבעה על האובייקט אומרת ל-EF לסדר את הפקודות נכון ולמלא את המספר בעצמו.
+    זה מה שחוסך <code>SaveChanges</code> נוסף.</p>
+  </details>
+
+  <details>
+    <summary>למה הכלל של הוותיקים הוא <code>AddYears(1) &lt; today</code> ולא <code>&lt;=</code>?</summary>
+    <p>כי המטלה אומרת "הצטרף <b>לפני יותר משנה</b>". עם <code>&lt;=</code> גם מי שהצטרף
+    בדיוק לפני שנה היה מקבל הנחה, וזה כבר "לפני שנה" ולא "יותר משנה".
+    הבדיקה של 364 ימים נועדה בדיוק לשמור על הגבול הזה.</p>
+  </details>
+
+  <details>
+    <summary>אם יזרקו חריגה שלא תפסנו, מה הלקוח יקבל?</summary>
+    <p>500 Internal Server Error. אנחנו תופסים במפורש רק שלוש:
+    <code>BusinessRuleException</code> → 400, <code>KeyNotFoundException</code> → 404,
+    <code>DbUpdateConcurrencyException</code> → 409. זה בדיוק מה שראינו בניסוי של חלק ג,
+    כשהחריגה המלאכותית החזירה 500.</p>
+  </details>
+
+  <details>
+    <summary>למה ה-<code>RowVersion</code> מוחזר כמחרוזת מוזרה כמו <code>AAAAAAAAB9M=</code>?</summary>
+    <p>כי במסד הוא רצף של 8 בתים, וב-C# הוא <code>byte[]</code>.
+    ל-JSON אין טיפוס לבתים, אז המערכת ממירה אותו אוטומטית ל-<b>Base64</b> —
+    דרך תקנית לייצג בתים כטקסט. הלקוח רק צריך להחזיר אותו כמו שהוא.</p>
+  </details>
+
+  <details>
+    <summary>איפה בדיוק נמצא ה-<code>SaveChanges</code> ב-<code>Create</code>, וכמה יש?</summary>
+    <p><b>אחד בלבד</b>, בשורה האחרונה לפני <code>return loan.LoanId</code>.
+    זו התשובה לשאלה ג1: בגלל שיש רק אחד, אין צורך בטרנזקציה מפורשת —
+    EF כבר עוטף כל <code>SaveChanges</code> בטרנזקציה משלו.</p>
+  </details>
+</section>
+
+<hr>
+
+<!-- ============================================================ -->
+<section id="gloss">
+  <h2 class="sec">10. מילון מונחים</h2>
+  <p class="sec-sub">להצצה מהירה</p>
+
+  <div class="card">
+  <dl class="gloss">
+    <dt>Scaffold</dt>
+    <dd>ייצור אוטומטי של קוד C# מתוך מבנה מסד קיים.</dd>
+
+    <dt>Entity</dt>
+    <dd>מחלקת C# שמייצגת טבלה. אובייקט אחד = שורה אחת.</dd>
+
+    <dt>DbContext</dt>
+    <dd>מנהל השיחה עם המסד. עוקב אחרי שינויים ושולח אותם ב-<code>SaveChanges</code>.</dd>
+
+    <dt>DTO</dt>
+    <dd>מחלקה שמייצגת בדיוק את ה-JSON שנכנס או יוצא. החוזה עם הלקוח.</dd>
+
+    <dt>partial class</dt>
+    <dd>מחלקה שכתובה בכמה קבצים. הקומפיילר מאחד לפי namespace + שם.</dd>
+
+    <dt>Dependency Injection (DI)</dt>
+    <dd>מחלקה מבקשת מה שהיא צריכה ב-constructor, ומישהו חיצוני מספק לה.</dd>
+
+    <dt>Scoped / Transient / Singleton</dt>
+    <dd>לכמה זמן מופע חי: בקשה אחת / חדש בכל בקשה / כל חיי האפליקציה.</dd>
+
+    <dt>טרנזקציה</dt>
+    <dd>קבוצת פעולות שהיא או-הכל-או-כלום. <i>Commit</i> = שמור, <i>Rollback</i> = בטל.</dd>
+
+    <dt>ExecuteUpdate</dt>
+    <dd>UPDATE שנשלח למסד <b>מיד</b>, בלי לעבור דרך <code>SaveChanges</code>.</dd>
+
+    <dt>RowVersion</dt>
+    <dd>חותמת שה-SQL Server מחליף לבד בכל שינוי בשורה. הבסיס לנעילה אופטימית.</dd>
+
+    <dt>נעילה אופטימית</dt>
+    <dd>לא נועלים מראש, רק בודקים בזמן הכתיבה שאף אחד לא הקדים.</dd>
+
+    <dt>נעילה פסימית</dt>
+    <dd>נועלים את השורה מראש. בטוח, אבל מאט את כולם.</dd>
+
+    <dt>Lost Update</dt>
+    <dd>שניים קוראים ערך, שניהם מחשבים, והכתיבה השנייה מוחקת את הראשונה.</dd>
+
+    <dt>409 Conflict</dt>
+    <dd>קוד HTTP שאומר "הנתונים השתנו בינתיים, נסה שוב".</dd>
+  </dl>
+  </div>
+</section>
+
+<footer>
+  <p>מדריך לימוד לפרויקט GemachApi · נבנה מתוך הקוד והניסויים שרצו בפועל</p>
+</footer>
+
+</div>
+</body>
+</html>

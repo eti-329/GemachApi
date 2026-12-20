@@ -1,3 +1,12 @@
+﻿// ============================================================================
+// LoansController : שכבת ה-HTTP של ההשאלות.
+//
+// כמו ItemsController - רק תרגום בין HTTP לשירות, בלי לוגיקה.
+// שימי לב לשלושת ה-catch בכל פעולה, כי הם מגדירים את חוזה ה-API:
+//     BusinessRuleException        -> 400  (כלל של הגמ"ח נכשל)
+//     KeyNotFoundException         -> 404  (לא נמצא)
+//     DbUpdateConcurrencyException -> 409  (מישהו הקדים אותנו)
+// ============================================================================
 using GemachApi.Dtos;
 using GemachApi.Exceptions;
 using GemachApi.Services;
